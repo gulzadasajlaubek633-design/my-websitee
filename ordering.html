@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order - Kazakh Delights</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="ordering.html">Order Now</a>
+    </nav>
+
+    <div class="container">
+        <h2>Place Your Order</h2>
+        <form id="orderForm">
+            <input type="text" id="userName" placeholder="Your Name">
+            <input type="text" id="contact" placeholder="Contact Number">
+            <input type="text" id="email" placeholder="Email Address">
+            <textarea id="address" placeholder="Home Address"></textarea>
+
+            <p>Membership Status:</p>
+            <input type="radio" name="membership" value="Member"> Member
+            <input type="radio" name="membership" value="Non-Member"> Non-Member
+
+            <p>Select Menu (Up to 3):</p>
+            <select id="prod1">
+                <option value="">-- Select Product 1 --</option>
+                <option value="Baursak">Mini Baursak</option>
+                <option value="Beshbarmak">Junior Beshbarmak</option>
+            </select>
+            <select id="prod2">
+                <option value="">-- Select Product 2 --</option>
+                <option value="Samsa">Samsa snacks</option>
+                <option value="Tea">Kazakh tea</option> 
+            </select>   
+            <select id="prod3">
+                <option value="">-- Select Product 3 --</option>
+                <option value="Burger">Steppe burger</option>
+                <option value="Kurt">Kurt Box</option> 
+            </select>   
+
+            <input type="date" id="orderDate">
+            <textarea id="request" placeholder="Additional Requests"></textarea>
+
+            <label><input type="checkbox" id="agree"> I clarify that the information is correct.</label>
+
+            <button type="button" class="btn-submit" onclick="validateForm()">Submit Order</button>
+            <button type="reset">Clear</button>
+        </form>
+
+        <div id="receipt">
+            <h3>🧾 Your Receipt</h3>
+            <div id="receiptContent"></div>
+        </div>
+    </div>
+
+    <script>
+    function validateForm() {
+        const name = document.getElementById('userName').value;
+        const contact = document.getElementById('contact').value;
+        const email = document.getElementById('email').value;
+        const membership = document.querySelector('input[name="membership"]:checked');
+        const prod1 = document.getElementById('prod1').value;
+        const agree = document.getElementById('agree').checked;
+
+        // 1. Name Validation: Checks if the field is empty or contains numbers
+        if (name === "" || /\d/.test(name)) {
+            alert("Please enter a valid name (no numbers).");
+            return;
+        }
+
+       // 2. Phone Validation: Ensures input is numeric and does not exceed 15 characters
+        if (contact === "" || isNaN(contact) || contact.length > 15) {
+            alert("Contact must be numbers only and max 15 characters.");
+            return;
+        }
+
+        // 3. Email Validation: A basic check for valid email format
+        if (!email.includes("@") || !email.includes(".")) {
+            alert("Please enter a valid email address.");
+            return;
+        }
+
+        // 4. Membership & Product 1 & Agreement
+        if (!membership) { alert("Please select membership status."); return; }
+        if (prod1 === "") { alert("Please select at least one product."); return; }
+        if (!agree) { alert("Please check the clarification box."); return; }
+
+        // Success Actions:
+        alert("Submission Accepted.");
+        showReceipt(name, contact, prod1, membership.value);
+    }
+
+    function showReceipt(name, contact, prod, member) {
+        const receipt = document.getElementById('receipt');
+        const content = document.getElementById('receiptContent');
+        receipt.style.display = 'block';
+        content.innerHTML = `
+            <p><strong>Customer:</strong> ${name}</p>
+            <p><strong>Contact:</strong> ${contact}</p>
+            <p><strong>Product:</strong> ${prod}</p>
+            <p><strong>Status:</strong> ${member}</p>
+            <p><em>Thank you for your order!</em></p>
+        `;
+    }
+    </script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Kazakh Delights - Homepage</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Add specific styles for images within the table */
+        .promo-table img {
+           width: 80px; /* Fixed width for neatness */
+            height: 80px; /* Fixed height */
+            object-fit: cover; /* Ensures the image does not stretch awkwardly */
+            border-radius: 10px; /* Rounded corners for a child-friendly theme */
+            border: 2px solid #f39c12;
+        }
+
+        /* Center the content within the first column (image column) */
+        .promo-table td:first-child {
+            text-align: center;
+            vertical-align: middle;
+        }
+    </style><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Kazakh Delights - Homepage</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+       /* Styling specifically for images within the menu table */
+.promo-table img {
+    width: 80px; /* Fixed width for neatness and consistency */
+    height: 80px; /* Fixed height to maintain uniform size */
+    object-fit: cover; /* Prevents the image from stretching or distorting */
+    border-radius: 10px; /* Rounded corners for a child-friendly aesthetic */
+    border: 2px solid #f39c12; /* Brand-colored border around the image */
+}
+
+/* Center-align the content in the first column (the image column) */
+.promo-table td:first-child {
+    text-align: center; /* Horizontally center the image */
+    vertical-align: middle; /* Vertically center the image within the cell */
+}
+        
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="ordering.html">Order Now</a>
+    </nav>
+
+    <div class="container">
+        <h1>Welcome to Kazakh Delights! 🇰🇿</h1>
+        <p style="text-align:center;">Discover the magic of nomadic flavors for our little explorers!</p>
+
+        <h2>🔥 Special Promotions</h2>
+        <table class="promo-table">
+            <thead>
+                <tr>
+                    <th>Image</th> <th>Meal</th>
+                    <th>Description</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr onclick="window.location='ordering.html'">
+                    <td><img src="bayursaq.jpeg" alt="Mini Baursak Box"></td>
+                    <td>Mini Baursak Box</td>
+                    <td>Fluffy golden fried dough.</td>
+                    <td><span class="old-price">RM 15</span> <span class="new-price">RM 10</span></td>
+                </tr>
+                <tr onclick="window.location='ordering.html'">
+                    <td><img src="beshbarmak.jpeg" alt="Junior Beshbarmak"></td>
+                    <td>Junior Beshbarmak</td>
+                    <td>Handmade noodles with beef.</td>
+                    <td><span class="old-price">RM 25</span> <span class="new-price">RM 18</span></td>
+                </tr>
+                <tr onclick="window.location='ordering.html'">
+                    <td><img src="tea.jpg" alt="Nomad Tea Set"></td>
+                    <td>Nomad Tea Set</td>
+                    <td>Sweet tea with milk and honey.</td>
+                    <td><span class="old-price">RM 10</span> <span class="new-price">RM 7</span></td>
+                </tr>
+                <tr onclick="window.location='ordering.html'">
+                    <td><img src="samsa.jpg" alt="Apple Samsa"></td>
+                    <td>Apple Samsa</td>
+                    <td>Sweet pastry with Almaty apples.</td>
+                    <td><span class="old-price">RM 12</span> <span class="new-price">RM 8</span></td>
+                </tr>
+                <tr onclick="window.location='ordering.html'">
+                    <td><img src="kurt.jpg" alt="Kurt Snacks"></td>
+                    <td>Kurt Snacks</td>
+                    <td>Small salty cheese balls.</td>
+                    <td><span class="old-price">RM 8</span> <span class="new-price">RM 5</span></td>
+                </tr>
+                <tr onclick="window.location='ordering.html'">
+                    <td><img src="burger.jpg" alt="Steppe Burger"></td>
+                    <td>Steppe Burger</td>
+                    <td>Juicy burger with special sauce.</td>
+                    <td><span class="old-price">RM 20</span> <span class="new-price">RM 15</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
